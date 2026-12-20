@@ -1,10 +1,10 @@
-name: CI
+name: readme-ci
 
 on:
   push:
   schedule:
-    # Once every 3 hours.
-    - cron: "0 */3 * * *"
+    # Once a week.
+    - cron: "0 0 * * 0"
 
 jobs:
   generate_and_commit:
