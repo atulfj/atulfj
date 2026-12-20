@@ -8,7 +8,7 @@ on:
 
 jobs:
   generate_and_commit:
-    if: github.ref == 'refs/heads/master'
+    if: github.ref == 'refs/heads/main'
     needs:
       - golangci-lint
       - tests
