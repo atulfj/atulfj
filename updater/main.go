@@ -174,6 +174,11 @@ func getTopRepos(ctx context.Context, user string, limit int) ([]*Repo, error) {
 			continue
 		}
 
+		// skip this repo
+		if strings.EqualFold(item.Repository.NameWithOwner, user+"/"+user) {
+			continue
+		}
+
 		repos = append(repos, &Repo{
 			Commits:     item.Contributions.TotalCount,
 			Description: item.Repository.Description,
