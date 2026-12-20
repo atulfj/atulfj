@@ -4,13 +4,12 @@ Currently employed at Fujitsu Research and a contributor to the [Veraison](https
 
 Contributions in the past year:
 
-* [veraison/servicesapi](https://github.com/veraison/servicesapi) <sub><em>generated on first run</em></sub>
-* [veraison/rust-regl](https://github.com/veraison/rust-regl) <sub><em>generated on first run</em></sub>
+* [veraison/docs](https://github.com/veraison/docs) — Veraison documentation <sub><em>5 commits</em></sub>
+* [atulfj/atulfj](https://github.com/atulfj/atulfj) <sub><em>4 commits</em></sub>
+* [veraison/servicesapi](https://github.com/veraison/servicesapi) — Components related to `github.com/veraison/services` API that is utilized by both client and server <sub><em>4 commits</em></sub>
+* [veraison/rust-regl](https://github.com/veraison/rust-regl) — Evidence generation library in Rust <sub><em>1 commits</em></sub>
+* [veraison/services](https://github.com/veraison/services) — Attestation verification services based on Veraison components <sub><em>1 commits</em></sub>
 
 ---
 
-This `README.md` is generated automatically by [a scheduled GitHub Action](https://github.com/atulfj/atulfj/blob/master/.github/workflows/ci.yml).
-
-[Learn how.](https://brandur.org/fragments/self-updating-github-readme)
-
-[![Build Status](https://github.com/atulfj/atulfj/workflows/CI/badge.svg)](https://github.com/atulfj/atulfj/actions)
+<a href="https://github.com/atulfj/atulfj/actions"><img src="https://github.com/atulfj/atulfj/workflows/CI/badge.svg" align="right" alt="readme-ci"></a> <a href="https://brandur.org/fragments/self-updating-github-readme">How this works</a>
