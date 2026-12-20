@@ -1,0 +1,97 @@
+name: CI
+
+on:
+  push:
+  schedule:
+    # Once every 3 hours.
+    - cron: "0 */3 * * *"
+
+jobs:
+  generate_and_commit:
+    if: github.ref == 'refs/heads/master'
+    needs:
+      - golangci-lint
+      - tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Go
+        uses: actions/setup-go@v5
+        with:
+          check-latest: true
+          go-version-file: "updater/go.mod"
+
+      - name: "Generate README.md"
+        run: OUT=$(go run main.go) && echo "$OUT" > ../README.md
+        working-directory: ./updater
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit and push (if changed)
+        run: |-
+          git diff
+          git config --global user.email "actions@users.noreply.github.com"
+          git config --global user.name "README-bot"
+          git add -u
+          git commit -m "Automatic update from GitHub Action" || exit 0
+          git push
+
+  golangci-lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Go
+        uses: actions/setup-go@v5
+        with:
+          check-latest: true
+          go-version-file: "updater/go.mod"
+
+      - name: "Check: golangci-lint"
+        uses: golangci/golangci-lint-action@v7
+        with:
+          working-directory: ./updater
+          version: v2.0.0
+
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Go
+        uses: actions/setup-go@v5
+        with:
+          check-latest: true
+          go-version-file: "updater/go.mod"
+
+      - name: Debug
+        run: |
+          echo "github.ref=${{ github.ref }}"
+          echo "go env GOPATH=$(go env GOPATH)"
+          echo "pwd=$(pwd)"
+          echo "GITHUB_WORKSPACE=${GITHUB_WORKSPACE}"
+          echo "HOME=${HOME}"
+
+      - name: "Go: Download modules"
+        run: go mod download
+        working-directory: ./updater
+
+      - name: "Go: Test"
+        run: go test ./...
+        working-directory: ./updater
+
+      - name: "Generate README.md"
+        run: OUT=$(go run main.go) && echo "$OUT" > ../README.md
+        working-directory: ./updater
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

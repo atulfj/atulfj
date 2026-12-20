@@ -1,0 +1,16 @@
+Currently employed at Fujitsu Research and a contributor to the [Veraison](https://github.com/veraison) project.
+
+---
+
+Contributions in the past year:
+{{range .Repos}}
+* [{{.Name}}]({{.URL}}){{if .Description}} — {{HTMLEscape .Description}}{{end}} <sub><em>{{.Commits}} commits</em></sub>
+{{- end}}
+
+---
+
+This `README.md` is generated automatically by [a scheduled GitHub Action](https://github.com/{{.Username}}/{{.Username}}/blob/master/.github/workflows/ci.yml).
+
+[Learn how.](https://brandur.org/fragments/self-updating-github-readme)
+
+[![Build Status](https://github.com/{{.Username}}/{{.Username}}/workflows/CI/badge.svg)](https://github.com/{{.Username}}/{{.Username}}/actions)
